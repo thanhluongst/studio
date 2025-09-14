@@ -6,7 +6,7 @@ import { SearchInput } from '@/components/search-input';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 
 const navItems = [
-  { href: '/topics', label: 'Chủ đề', icon: BookOpen },
+  { href: '/topics', label: 'Lớp học', icon: BookOpen },
   { href: '/favorites', label: 'Yêu thích', icon: Heart },
   { href: '/recommendations', label: 'Đề xuất', icon: Sparkles },
 ];

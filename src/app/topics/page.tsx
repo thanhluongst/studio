@@ -5,8 +5,8 @@ import { ArrowRight } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Chủ đề',
-    description: 'Khám phá các chủ đề ôn tập tin học THCS.',
+    title: 'Học theo lớp',
+    description: 'Khám phá các bài học tin học THCS theo từng khối lớp.',
 };
 
 
@@ -16,12 +16,12 @@ export default function TopicsPage() {
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="text-center mb-10">
-        <h1 className="text-4xl font-bold font-headline">Tất cả chủ đề</h1>
+        <h1 className="text-4xl font-bold font-headline">Học theo lớp</h1>
         <p className="mt-2 text-lg text-muted-foreground">
-          Chọn một chủ đề để bắt đầu hành trình học tập của bạn.
+          Chọn một khối lớp để bắt đầu hành trình học tập của bạn.
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {topics.map((topic) => (
           <Link key={topic.id} href={`/topics/${topic.slug}`} className="group block">
             <Card className="h-full transition-all duration-300 ease-in-out group-hover:border-accent group-hover:shadow-lg group-hover:-translate-y-1">

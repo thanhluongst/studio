@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function Home() {
   const latestPosts = getPosts().slice(0, 4);
-  const topics = getTopics().slice(0, 4);
+  const topics = getTopics();
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
@@ -19,7 +19,7 @@ export default function Home() {
         </p>
         <div className="mt-8 flex justify-center gap-4">
           <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-            <Link href="/topics">Khám phá chủ đề</Link>
+            <Link href="/topics">Khám phá các lớp</Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="bg-background">
             <Link href="/recommendations">Nhận đề xuất</Link>
@@ -28,7 +28,7 @@ export default function Home() {
       </section>
 
       <section className="mb-12">
-        <h2 className="text-3xl font-bold text-center mb-8 font-headline">Chủ đề nổi bật</h2>
+        <h2 className="text-3xl font-bold text-center mb-8 font-headline">Khám phá theo lớp</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {topics.map((topic) => (
             <Link key={topic.id} href={`/topics/${topic.slug}`} className="group block">
