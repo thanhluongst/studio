@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "post-1",
+      "description": "A modern computer on a desk.",
+      "imageUrl": "https://picsum.photos/seed/tech1/1200/800",
+      "imageHint": "computer desk"
+    },
+    {
+      "id": "post-2",
+      "description": "Abstract representation of data and information flow.",
+      "imageUrl": "https://picsum.photos/seed/data2/1200/800",
+      "imageHint": "abstract data"
+    },
+    {
+      "id": "post-3",
+      "description": "Close-up of a computer CPU.",
+      "imageUrl": "https://picsum.photos/seed/cpu3/1200/800",
+      "imageHint": "computer processor"
+    },
+    {
+      "id": "post-4",
+      "description": "Screenshot of a modern operating system interface.",
+      "imageUrl": "https://picsum.photos/seed/os4/1200/800",
+      "imageHint": "operating system"
+    },
+    {
+      "id": "post-5",
+      "description": "Visualization of the global internet network.",
+      "imageUrl": "https://picsum.photos/seed/internet5/1200/800",
+      "imageHint": "global network"
+    },
+    {
+      "id": "post-6",
+      "description": "A signpost with IP addresses and domain names.",
+      "imageUrl": "https://picsum.photos/seed/dns6/1200/800",
+      "imageHint": "domain names"
+    },
+    {
+      "id": "post-7",
+      "description": "A flowchart representing an algorithm.",
+      "imageUrl": "https://picsum.photos/seed/algo7/1200/800",
+      "imageHint": "algorithm flowchart"
+    },
+    {
+      "id": "post-8",
+      "description": "Abstract visualization of bubbles sorting.",
+      "imageUrl": "https://picsum.photos/seed/bubble8/1200/800",
+      "imageHint": "bubble sort"
+    }
+  ]
 }
