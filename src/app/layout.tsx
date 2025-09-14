@@ -6,8 +6,8 @@ import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: {
-    default: 'NTN',
-    template: `%s | NTN`,
+    default: 'NTL',
+    template: `%s | NTL`,
   },
   description: 'Blog học tập và ôn tập tin học cấp THCS',
 };

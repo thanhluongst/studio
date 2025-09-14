@@ -11,7 +11,7 @@ export function Footer() {
           </p>
         </div>
         <p className="text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} NTN. All Rights Reserved.
+          © {new Date().getFullYear()} NTL. All Rights Reserved.
         </p>
       </div>
     </footer>
