@@ -7,6 +7,13 @@ export interface Topic {
   description: string;
 }
 
+export interface QuizQuestion {
+  question: string;
+  options: string[];
+  correctAnswerIndex: number;
+  explanation: string;
+}
+
 export interface Post {
   id: string;
   slug: string;
@@ -17,6 +24,7 @@ export interface Post {
   imageUrl: string;
   imageHint: string;
   keyConcepts: string[];
+  quiz?: QuizQuestion[];
 }
 
 const topics: Topic[] = [
@@ -41,6 +49,30 @@ const posts: Post[] = [
       'Hệ thống máy tính gồm 3 thành phần: phần cứng, phần mềm và dữ liệu.',
       'Nhận biết các bộ phận chính của máy tính để bàn (thân máy, màn hình, bàn phím, chuột) và thiết bị di động (màn hình cảm ứng, thân máy).',
     ],
+    quiz: [
+        {
+            question: 'Ba thành phần chính của một hệ thống máy tính là gì?',
+            options: [
+                'Màn hình, bàn phím, và chuột',
+                'Phần cứng, phần mềm, và dữ liệu',
+                'Hệ điều hành, ứng dụng, và internet',
+                'CPU, RAM, và ổ cứng'
+            ],
+            correctAnswerIndex: 1,
+            explanation: 'Một hệ thống máy tính hoàn chỉnh bao gồm phần cứng (các bộ phận vật lý), phần mềm (các chương trình), và dữ liệu (thông tin được xử lý).'
+        },
+        {
+            question: 'Bộ phận nào của máy tính được coi là "bộ phận vật lý" bạn có thể chạm vào?',
+            options: [
+                'Phần mềm',
+                'Hệ điều hành',
+                'Phần cứng',
+                'Dữ liệu'
+            ],
+            correctAnswerIndex: 2,
+            explanation: 'Phần cứng là tập hợp các bộ phận vật lý của máy tính như màn hình, bàn phím, chuột, và thân máy.'
+        }
+    ]
   },
   {
     id: 'post-2',
@@ -57,6 +89,30 @@ const posts: Post[] = [
       'Phân biệt được thông tin và dữ liệu qua các ví dụ cụ thể.',
       'Thông tin có thể được biểu diễn đa dạng (văn bản, hình ảnh, âm thanh).',
     ],
+    quiz: [
+        {
+            question: 'Cái nào sau đây là ví dụ về "dữ liệu"?',
+            options: [
+                'Điểm trung bình môn toán của lớp 6A là 8.0',
+                'Một danh sách các con số: 5, 7, 9, 10, 8',
+                'Báo cáo thời tiết cho ngày mai',
+                'Biểu đồ tăng trưởng dân số'
+            ],
+            correctAnswerIndex: 1,
+            explanation: 'Dữ liệu là các số liệu thô, chưa được xử lý. Một danh sách các con số là dữ liệu, trong khi các lựa chọn khác là thông tin (dữ liệu đã được xử lý và có ý nghĩa).'
+        },
+        {
+            question: '"Thông tin" là gì?',
+            options: [
+                'Là các sự kiện hoặc số liệu thô',
+                'Chỉ bao gồm văn bản và số',
+                'Là dữ liệu đã được xử lý và mang một ý nghĩa cụ thể',
+                'Luôn luôn là hình ảnh hoặc âm thanh'
+            ],
+            correctAnswerIndex: 2,
+            explanation: 'Thông tin là kết quả của việc xử lý dữ liệu, làm cho nó trở nên có ý nghĩa và hữu ích.'
+        }
+    ]
   },
   {
     id: 'post-3',
@@ -73,6 +129,20 @@ const posts: Post[] = [
         'Thiết bị vào (Input) dùng để đưa thông tin vào máy tính (bàn phím, chuột).',
         'Thiết bị ra (Output) dùng để đưa thông tin ra từ máy tính (màn hình, máy in).',
     ],
+    quiz: [
+        {
+            question: 'Thành phần nào được coi là "bộ não" của máy tính?',
+            options: ['RAM', 'Ổ cứng', 'Màn hình', 'CPU'],
+            correctAnswerIndex: 3,
+            explanation: 'CPU (Bộ xử lí trung tâm) là thành phần thực hiện hầu hết các xử lý bên trong máy tính, do đó nó được ví như bộ não.'
+        },
+        {
+            question: 'Thiết bị nào sau đây là thiết bị vào (input)?',
+            options: ['Máy in', 'Loa', 'Bàn phím', 'Màn hình'],
+            correctAnswerIndex: 2,
+            explanation: 'Bàn phím được sử dụng để đưa dữ liệu và lệnh vào máy tính, vì vậy nó là một thiết bị vào.'
+        }
+    ]
   },
   {
     id: 'post-4',
@@ -89,6 +159,25 @@ const posts: Post[] = [
         'Hệ điều hành cung cấp giao diện giữa người dùng và máy tính.',
         'Nêu được ví dụ về một số hệ điều hành phổ biến: Windows, macOS, Linux, Android, iOS.',
     ],
+    quiz: [
+        {
+            question: 'Chức năng chính của hệ điều hành là gì?',
+            options: [
+                'Chạy các trò chơi',
+                'Quản lý phần cứng và phần mềm, cung cấp giao diện người dùng',
+                'Chỉ để duyệt web',
+                'Thiết kế đồ họa'
+            ],
+            correctAnswerIndex: 1,
+            explanation: 'Hệ điều hành là phần mềm cốt lõi quản lý mọi tài nguyên của máy tính và cho phép người dùng tương tác với máy tính.'
+        },
+        {
+            question: 'Hệ điều hành nào sau đây KHÔNG phải là hệ điều hành cho máy tính để bàn?',
+            options: ['Windows 10', 'macOS', 'Android', 'Linux'],
+            correctAnswerIndex: 2,
+            explanation: 'Android chủ yếu được thiết kế cho các thiết bị di động như điện thoại thông minh và máy tính bảng.'
+        }
+    ]
   },
   {
     id: 'post-5',
@@ -105,6 +194,20 @@ const posts: Post[] = [
         'Giao thức TCP/IP là bộ giao thức được dùng phổ biến nhất trên Internet.',
         'Dữ liệu được chia thành các gói tin (packet) để truyền đi trên mạng.',
     ],
+    quiz: [
+        {
+            question: 'Bộ giao thức nào được sử dụng phổ biến nhất trên Internet?',
+            options: ['HTTP/FTP', 'SMTP/POP3', 'TCP/IP', 'DNS/DHCP'],
+            correctAnswerIndex: 2,
+            explanation: 'TCP/IP là bộ giao thức cốt lõi của Internet, xác định cách dữ liệu được truyền và nhận qua mạng.'
+        },
+        {
+            question: 'Khi dữ liệu được gửi qua Internet, nó được chia thành các đơn vị nhỏ gọi là gì?',
+            options: ['Bits', 'Bytes', 'Frames', 'Packets (Gói tin)'],
+            correctAnswerIndex: 3,
+            explanation: 'Dữ liệu được chia thành các gói tin (packets) để truyền đi hiệu quả hơn qua mạng. Mỗi gói tin chứa một phần dữ liệu và thông tin địa chỉ.'
+        }
+    ]
   },
   {
     id: 'post-6',
@@ -121,6 +224,25 @@ const posts: Post[] = [
         'Hệ thống DNS (Domain Name System) thực hiện việc chuyển đổi qua lại giữa tên miền và địa chỉ IP.',
         'Mỗi địa chỉ website (URL) bao gồm giao thức, tên miền và đường dẫn tới tệp.',
     ],
+    quiz: [
+        {
+            question: 'Mục đích chính của Hệ thống tên miền (DNS) là gì?',
+            options: [
+                'Tăng tốc độ Internet',
+                'Bảo vệ máy tính khỏi virus',
+                'Dịch tên miền (ví dụ: google.com) thành địa chỉ IP (ví dụ: 172.217.14.238)',
+                'Chia dữ liệu thành các gói tin'
+            ],
+            correctAnswerIndex: 2,
+            explanation: 'DNS hoạt động như một danh bạ điện thoại cho Internet, cho phép chúng ta sử dụng các tên miền dễ nhớ thay vì các địa chỉ IP dạng số.'
+        },
+        {
+            question: 'Cái nào sau đây là một ví dụ về địa chỉ IP?',
+            options: ['google.com', '192.168.1.1', 'https://itstudy.vn', 'contact@email.com'],
+            correctAnswerIndex: 1,
+            explanation: 'Địa chỉ IP là một chuỗi số (như 192.168.1.1) dùng để định danh một thiết bị trên mạng.'
+        }
+    ]
   },
   {
     id: 'post-7',
@@ -137,6 +259,25 @@ const posts: Post[] = [
         'Hiểu được các tính chất của thuật toán: tính dừng, tính xác định, tính đúng đắn.',
         'Biểu diễn được một số thuật toán đơn giản bằng một trong hai cách trên.',
     ],
+    quiz: [
+        {
+            question: 'Thuật toán được định nghĩa là gì?',
+            options: [
+                'Một ngôn ngữ lập trình',
+                'Một phần cứng máy tính',
+                'Một dãy hữu hạn các bước để giải quyết một bài toán',
+                'Một chương trình máy tính đã hoàn chỉnh'
+            ],
+            correctAnswerIndex: 2,
+            explanation: 'Thuật toán là một quy trình từng bước, được xác định rõ ràng để giải quyết một vấn đề cụ thể.'
+        },
+        {
+            question: 'Tính chất nào của thuật toán đảm bảo rằng nó sẽ kết thúc sau một số bước hữu hạn?',
+            options: ['Tính xác định', 'Tính đúng đắn', 'Tính dừng', 'Có đầu ra'],
+            correctAnswerIndex: 2,
+            explanation: 'Tính dừng là một tính chất quan trọng của thuật toán, đảm bảo rằng nó không chạy vô hạn.'
+        }
+    ]
   },
   {
     id: 'post-8',
@@ -153,6 +294,30 @@ const posts: Post[] = [
         'Mô phỏng (chạy tay) được thuật toán với một bộ dữ liệu đầu vào cụ thể.',
         'Biết được độ phức tạp của thuật toán trong trường hợp tốt nhất, xấu nhất.',
     ],
+    quiz: [
+        {
+            question: 'Ý tưởng chính của thuật toán sắp xếp nổi bọt là gì?',
+            options: [
+                'Chia danh sách thành hai nửa và sắp xếp riêng',
+                'Tìm phần tử nhỏ nhất và đưa nó lên đầu',
+                'Lặp lại việc so sánh và hoán đổi các phần tử liền kề',
+                'Chọn một phần tử làm "trục" và phân chia danh sách'
+            ],
+            correctAnswerIndex: 2,
+            explanation: 'Sắp xếp nổi bọt hoạt động bằng cách liên tục đi qua danh sách, so sánh các cặp liền kề và đổi chỗ chúng nếu chúng sai thứ tự.'
+        },
+        {
+            question: 'Khi nào thuật toán sắp xếp nổi bọt dừng lại?',
+            options: [
+                'Sau một số lần lặp cố định',
+                'Khi tất cả các phần tử đều lớn hơn 0',
+                'Khi một lượt lặp hoàn tất mà không có bất kỳ sự hoán đổi nào xảy ra',
+                'Khi phần tử đầu tiên là nhỏ nhất'
+            ],
+            correctAnswerIndex: 2,
+            explanation: 'Nếu một lượt lặp đầy đủ qua danh sách không cần thực hiện bất kỳ hoán đổi nào, điều đó chứng tỏ danh sách đã được sắp xếp hoàn toàn.'
+        }
+    ]
   },
 ];
 

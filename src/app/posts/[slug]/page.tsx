@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { FavoriteButton } from '@/components/favorite-button';
 import { ArrowLeft, CheckCircle } from 'lucide-react';
 import type { Metadata } from 'next';
+import { Quiz } from '@/components/quiz';
 
 type Props = {
   params: { slug: string };
@@ -76,7 +77,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       </div>
       
       {post.keyConcepts && post.keyConcepts.length > 0 && (
-          <section className="bg-primary/10 border-l-4 border-primary p-6 rounded-md">
+          <section className="bg-primary/10 border-l-4 border-primary p-6 rounded-md mb-10">
             <h2 className="text-2xl font-bold font-headline mb-4 text-primary-foreground/90">Lý thuyết trọng tâm</h2>
             <ul className="space-y-3">
               {post.keyConcepts.map((concept, index) => (
@@ -87,6 +88,13 @@ export default function PostPage({ params }: { params: { slug: string } }) {
               ))}
             </ul>
           </section>
+        )}
+
+        {post.quiz && post.quiz.length > 0 && (
+            <section className="mt-12">
+                 <h2 className="text-3xl font-bold font-headline mb-6 text-center">Câu hỏi trắc nghiệm</h2>
+                <Quiz questions={post.quiz} />
+            </section>
         )}
     </article>
   );
