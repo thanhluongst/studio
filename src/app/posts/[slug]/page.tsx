@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { getPostBySlug, getTopicBySlug } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { FavoriteButton } from '@/components/favorite-button';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, CheckCircle } from 'lucide-react';
 import type { Metadata } from 'next';
 
 type Props = {
@@ -69,11 +69,25 @@ export default function PostPage({ params }: { params: { slug: string } }) {
         />
       </div>
 
-      <div className="prose prose-lg max-w-none dark:prose-invert prose-p:leading-relaxed prose-headings:font-headline">
+      <div className="prose prose-lg max-w-none dark:prose-invert prose-p:leading-relaxed prose-headings:font-headline mb-10">
         {post.content.split('\\n\\n').map((paragraph, index) => (
           <p key={index}>{paragraph.replace(/\\n/g, ' ')}</p>
         ))}
       </div>
+      
+      {post.keyConcepts && post.keyConcepts.length > 0 && (
+          <section className="bg-primary/10 border-l-4 border-primary p-6 rounded-md">
+            <h2 className="text-2xl font-bold font-headline mb-4 text-primary-foreground/90">Lý thuyết trọng tâm</h2>
+            <ul className="space-y-3">
+              {post.keyConcepts.map((concept, index) => (
+                <li key={index} className="flex items-start">
+                  <CheckCircle className="h-5 w-5 text-primary mt-1 mr-3 flex-shrink-0" />
+                  <span className="text-foreground/90">{concept}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
     </article>
   );
 }

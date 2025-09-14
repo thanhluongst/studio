@@ -16,6 +16,7 @@ export interface Post {
   topicId: string;
   imageUrl: string;
   imageHint: string;
+  keyConcepts: string[];
 }
 
 const topics: Topic[] = [
@@ -35,6 +36,11 @@ const posts: Post[] = [
     topicId: 'lop-6',
     imageUrl: placeholderImages[0].imageUrl,
     imageHint: placeholderImages[0].imageHint,
+    keyConcepts: [
+      'Máy tính là công cụ giúp xử lý thông tin một cách hiệu quả.',
+      'Hệ thống máy tính gồm 3 thành phần: phần cứng, phần mềm và dữ liệu.',
+      'Nhận biết các bộ phận chính của máy tính để bàn (thân máy, màn hình, bàn phím, chuột) và thiết bị di động (màn hình cảm ứng, thân máy).',
+    ],
   },
   {
     id: 'post-2',
@@ -45,6 +51,12 @@ const posts: Post[] = [
     topicId: 'lop-6',
     imageUrl: placeholderImages[1].imageUrl,
     imageHint: placeholderImages[1].imageHint,
+    keyConcepts: [
+      'Thông tin là ý nghĩa của dữ liệu, là kết quả của việc xử lí dữ liệu.',
+      'Dữ liệu là các số, văn bản, hình ảnh, âm thanh được biểu diễn dưới dạng bit.',
+      'Phân biệt được thông tin và dữ liệu qua các ví dụ cụ thể.',
+      'Thông tin có thể được biểu diễn đa dạng (văn bản, hình ảnh, âm thanh).',
+    ],
   },
   {
     id: 'post-3',
@@ -55,6 +67,12 @@ const posts: Post[] = [
     topicId: 'lop-7',
     imageUrl: placeholderImages[2].imageUrl,
     imageHint: placeholderImages[2].imageHint,
+    keyConcepts: [
+        'CPU (Bộ xử lí trung tâm) là thành phần quan trọng nhất, thực hiện và điều khiển việc thực hiện chương trình.',
+        'Bộ nhớ chính (RAM) là nơi chương trình được nạp vào để thực hiện và là nơi lưu dữ liệu đang được xử lí.',
+        'Thiết bị vào (Input) dùng để đưa thông tin vào máy tính (bàn phím, chuột).',
+        'Thiết bị ra (Output) dùng để đưa thông tin ra từ máy tính (màn hình, máy in).',
+    ],
   },
   {
     id: 'post-4',
@@ -65,6 +83,12 @@ const posts: Post[] = [
     topicId: 'lop-7',
     imageUrl: placeholderImages[3].imageUrl,
     imageHint: placeholderImages[3].imageHint,
+    keyConcepts: [
+        'Hệ điều hành là phần mềm hệ thống điều khiển và quản lí mọi hoạt động của máy tính.',
+        'Hệ điều hành quản lí các tệp tin trên bộ nhớ ngoài, tạo ra một cơ chế tổ chức tệp tin có hệ thống.',
+        'Hệ điều hành cung cấp giao diện giữa người dùng và máy tính.',
+        'Nêu được ví dụ về một số hệ điều hành phổ biến: Windows, macOS, Linux, Android, iOS.',
+    ],
   },
   {
     id: 'post-5',
@@ -75,6 +99,12 @@ const posts: Post[] = [
     topicId: 'lop-8',
     imageUrl: placeholderImages[4].imageUrl,
     imageHint: placeholderImages[4].imageHint,
+    keyConcepts: [
+        'Internet là mạng máy tính lớn nhất, kết nối các máy tính và mạng máy tính trên toàn thế giới.',
+        'Giao thức truyền thông là bộ quy tắc phải tuân thủ khi giao tiếp trong mạng.',
+        'Giao thức TCP/IP là bộ giao thức được dùng phổ biến nhất trên Internet.',
+        'Dữ liệu được chia thành các gói tin (packet) để truyền đi trên mạng.',
+    ],
   },
   {
     id: 'post-6',
@@ -85,6 +115,12 @@ const posts: Post[] = [
     topicId: 'lop-8',
     imageUrl: placeholderImages[5].imageUrl,
     imageHint: placeholderImages[5].imageHint,
+    keyConcepts: [
+        'Mỗi máy tính trên Internet có một địa chỉ IP duy nhất để định danh.',
+        'Tên miền được sử dụng thay cho địa chỉ IP khó nhớ.',
+        'Hệ thống DNS (Domain Name System) thực hiện việc chuyển đổi qua lại giữa tên miền và địa chỉ IP.',
+        'Mỗi địa chỉ website (URL) bao gồm giao thức, tên miền và đường dẫn tới tệp.',
+    ],
   },
   {
     id: 'post-7',
@@ -95,6 +131,12 @@ const posts: Post[] = [
     topicId: 'lop-9',
     imageUrl: placeholderImages[6].imageUrl,
     imageHint: placeholderImages[6].imageHint,
+    keyConcepts: [
+        'Thuật toán là một dãy hữu hạn các bước, mỗi bước mô tả chính xác các phép toán phải thực hiện để giải một bài toán.',
+        'Mô tả thuật toán có thể dùng phương pháp liệt kê các bước hoặc sơ đồ khối.',
+        'Hiểu được các tính chất của thuật toán: tính dừng, tính xác định, tính đúng đắn.',
+        'Biểu diễn được một số thuật toán đơn giản bằng một trong hai cách trên.',
+    ],
   },
   {
     id: 'post-8',
@@ -105,6 +147,12 @@ const posts: Post[] = [
     topicId: 'lop-9',
     imageUrl: placeholderImages[7].imageUrl,
     imageHint: placeholderImages[7].imageHint,
+    keyConcepts: [
+        'Hiểu được ý tưởng chính của thuật toán sắp xếp nổi bọt: lặp lại việc so sánh và đổi chỗ các cặp phần tử liền kề nếu chúng sai thứ tự.',
+        'Mô tả được thuật toán sắp xếp nổi bọt bằng cách liệt kê hoặc dùng sơ đồ khối.',
+        'Mô phỏng (chạy tay) được thuật toán với một bộ dữ liệu đầu vào cụ thể.',
+        'Biết được độ phức tạp của thuật toán trong trường hợp tốt nhất, xấu nhất.',
+    ],
   },
 ];
 
