@@ -1,6 +1,6 @@
 "use client";
 
-import { Star } from "lucide-react";
+import { Pin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useFavorites } from "@/hooks/use-favorites";
 import { cn } from "@/lib/utils";
@@ -18,14 +18,14 @@ export function FavoriteButton({ postId }: FavoriteButtonProps) {
       variant="ghost"
       size="icon"
       onClick={() => toggleFavorite(postId)}
-      aria-label={favorite ? "Xóa khỏi yêu thích" : "Lưu vào yêu thích"}
+      aria-label={favorite ? "Bỏ ghim" : "Ghim bài viết"}
     >
-      <Star
+      <Pin
         className={cn(
           "h-6 w-6 transition-all duration-300",
           favorite
-            ? "fill-yellow-400 text-yellow-400"
-            : "text-muted-foreground hover:text-yellow-400"
+            ? "fill-primary text-primary"
+            : "text-muted-foreground hover:text-primary"
         )}
       />
     </Button>
