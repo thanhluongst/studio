@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Kết quả tìm kiếm',
-  description: 'Tìm kiếm bài viết trong blog ITStudyVN.',
+  description: 'Tìm kiếm bài viết trong blog NTN.',
 };
 
 export default function SearchPage({

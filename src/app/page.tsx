@@ -12,7 +12,7 @@ export default function Home() {
     <div className="container mx-auto px-4 py-8 md:py-12">
       <section className="text-center rounded-lg bg-primary/20 p-8 md:p-16 mb-12">
         <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary-foreground">
-          Chào mừng đến với ITStudyVN
+          Chào mừng đến với NTN
         </h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-primary-foreground/80">
           Nguồn tài liệu tin cậy giúp bạn nắm vững kiến thức tin học THCS một cách dễ dàng và hiệu quả.
