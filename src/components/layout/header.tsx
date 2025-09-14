@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, FileText, Sparkles, Menu } from 'lucide-react';
+import { BookOpen, FileText, Mail, Menu } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import { SearchInput } from '@/components/search-input';
@@ -8,7 +8,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/s
 const navItems = [
   { href: '/topics', label: 'Lớp học', icon: BookOpen },
   { href: '/periodic-assessment', label: 'Kiểm tra định kỳ', icon: FileText },
-  { href: '/recommendations', label: 'Đề xuất', icon: Sparkles },
+  { href: '/contact', label: 'Liên hệ', icon: Mail },
 ];
 
 export function Header() {

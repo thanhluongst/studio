@@ -21,9 +21,6 @@ export default function Home() {
           <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
             <Link href="/topics">Khám phá các lớp</Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="bg-background">
-            <Link href="/recommendations">Nhận đề xuất</Link>
-          </Button>
         </div>
       </section>
 
