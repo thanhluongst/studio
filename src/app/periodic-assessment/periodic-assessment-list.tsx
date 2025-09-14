@@ -1,18 +1,29 @@
 "use client";
 
 import { useFavorites } from "@/hooks/use-favorites";
-import { getPosts, Post } from "@/lib/data";
+import { getPosts, getTopics, Post, Topic } from "@/lib/data";
 import { PostCard } from "@/components/post-card";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { FileText } from "lucide-react";
 
 export function PeriodicAssessmentList() {
   const { favorites } = useFavorites();
   const allPosts = getPosts();
-  
-  const favoritePosts: Post[] = favorites
+  const topics = getTopics();
+
+  const favoritePosts = favorites
     .map((id) => allPosts.find((post) => post.id === id))
-    .filter((post): post is Post => post !== undefined)
-    .reverse();
+    .filter((post): post is Post => post !== undefined);
+    
+  const postsByTopic = topics.map(topic => ({
+    ...topic,
+    posts: favoritePosts.filter(post => post.topicId === topic.id).reverse()
+  })).filter(topic => topic.posts.length > 0);
 
   if (favoritePosts.length === 0) {
     return (
@@ -27,10 +38,21 @@ export function PeriodicAssessmentList() {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-      {favoritePosts.map((post) => (
-        <PostCard key={post.id} post={post} />
+     <Accordion type="multiple" defaultValue={postsByTopic.map(t => t.id)} className="w-full space-y-4">
+      {postsByTopic.map((topic) => (
+        <AccordionItem value={topic.id} key={topic.id} className="border rounded-lg bg-card">
+          <AccordionTrigger className="p-6 text-xl font-semibold hover:no-underline">
+            {topic.name} ({topic.posts.length} bài)
+          </AccordionTrigger>
+          <AccordionContent className="p-6 pt-0">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+              {topic.posts.map((post) => (
+                <PostCard key={post.id} post={post} />
+              ))}
+            </div>
+          </AccordionContent>
+        </AccordionItem>
       ))}
-    </div>
+    </Accordion>
   );
 }
